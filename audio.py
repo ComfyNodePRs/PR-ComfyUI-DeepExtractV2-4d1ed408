@@ -12,7 +12,7 @@ import typing as tp
 import lameenc
 import julius
 
-from utils import temp_filenames
+from .utils import temp_filenames
 
 def _read_info(path):
     stdout_data = sp.check_output([
@@ -189,6 +189,11 @@ def save_audio(wav: torch.Tensor,
         ta.save(str(path), wav, sample_rate=samplerate, bits_per_sample=bits_per_sample)
     else:
         raise ValueError(f"Invalid suffix for path: {suffix}")
+    
+    return {
+        "waveform": wav.cpu().unsqueeze(0),
+        "sample_rate": samplerate
+    }
     
     
 def convert_audio_channels(wav, channels=2):

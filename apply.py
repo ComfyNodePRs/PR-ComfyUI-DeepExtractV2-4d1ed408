@@ -11,9 +11,9 @@ import tqdm
 import typing as tp
 from threading import Lock
 
-from demucs.htdemucs import HTDemucs
+from .demucs.htdemucs import HTDemucs
 
-from utils import center_trim, DummyPoolExecutor
+from .utils import center_trim, DummyPoolExecutor
 
 Model = tp.Union[HTDemucs]
 
@@ -191,6 +191,7 @@ def apply_model(model: tp.Union[BagOfModels, Model],
     model.to(device)
     model.eval()
     assert transition_power >= 1, "transition_power < 1 leads to weird behavior."
+    print(mix)
     batch, channels, length = mix.shape
     if shifts:
         kwargs['shifts'] = 0

@@ -1,12 +1,3 @@
-# Copyright (c) Meta Platforms, Inc. and affiliates.
-# All rights reserved.
-#
-# This source code is licensed under the license found in the
-# LICENSE file in the root directory of this source tree.
-# First author is Simon Rouard.
-"""
-This code contains the spectrogram and Hybrid version of Demucs.
-"""
 import math
 
 from openunmix.filtering import wiener
@@ -16,42 +7,16 @@ from torch.nn import functional as F
 from fractions import Fraction
 from einops import rearrange
 
-from states import capture_init
-from transformer import CrossTransformerEncoder
 
-from demucs.demucs import rescale_module
+from transformer import CrossTransformerEncoder
+from states import capture_init
+
+from .demucs import rescale_module
 from spec import spectro, ispectro
-from demucs.hdemucs import pad1d, ScaledEmbedding, HEncLayer, MultiWrap, HDecLayer
+from .hdemucs import pad1d, ScaledEmbedding, HEncLayer, MultiWrap, HDecLayer
 
 
 class HTDemucs(nn.Module):
-    """
-    Spectrogram and hybrid Demucs model.
-    The spectrogram model has the same structure as Demucs, except the first few layers are over the
-    frequency axis, until there is only 1 frequency, and then it moves to time convolutions.
-    Frequency layers can still access information across time steps thanks to the DConv residual.
-
-    Hybrid model have a parallel time branch. At some layer, the time branch has the same stride
-    as the frequency branch and then the two are combined. The opposite happens in the decoder.
-
-    Models can either use naive iSTFT from masking, Wiener filtering ([Ulhih et al. 2017]),
-    or complex as channels (CaC) [Choi et al. 2020]. Wiener filtering is based on
-    Open Unmix implementation [Stoter et al. 2019].
-
-    The loss is always on the temporal domain, by backpropagating through the above
-    output methods and iSTFT. This allows to define hybrid models nicely. However, this breaks
-    a bit Wiener filtering, as doing more iteration at test time will change the spectrogram
-    contribution, without changing the one from the waveform, which will lead to worse performance.
-    I tried using the residual option in OpenUnmix Wiener implementation, but it didn't improve.
-    CaC on the other hand provides similar performance for hybrid, and works naturally with
-    hybrid models.
-
-    This model also uses frequency embeddings are used to improve efficiency on convolutions
-    over the freq. axis, following [Isik et al. 2020] (https://arxiv.org/pdf/2008.04470.pdf).
-
-    Unlike classic Demucs, there is no resampling here, and normalization is always applied.
-    """
-
     @capture_init
     def __init__(
         self,

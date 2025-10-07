@@ -2,13 +2,12 @@ import subprocess
 import torch as th
 import torchaudio as ta
 
-from dora.log import fatal
 from pathlib import Path
 from typing import Optional, Callable, Dict, Tuple, Union
 
-from apply import apply_model, _replace_dict
-from audio import AudioFile, convert_audio
-from pretrained import get_model
+from .apply import apply_model, _replace_dict
+from .audio import AudioFile, convert_audio
+from .pretrained import get_model
 
 
 class LoadAudioError(Exception):
@@ -90,35 +89,46 @@ class Separator:
         self._audio_channels = self._model.audio_channels
         self._samplerate = self._model.samplerate
 
-    def _load_audio(self, track: Path):
-        errors = {}
-        wav = None
+    # def _load_audio(self, track: Path):
+    #     errors = {}
+    #     wav = None
 
-        try:
-            wav = AudioFile(track).read(streams=0, samplerate=self._samplerate,
-                                        channels=self._audio_channels)
-        except FileNotFoundError:
-            errors["ffmpeg"] = "FFmpeg is not installed."
-        except subprocess.CalledProcessError:
-            errors["ffmpeg"] = "FFmpeg could not read the file."
+    #     try:
+    #         wav = AudioFile(track).read(streams=0, samplerate=self._samplerate,
+    #                                     channels=self._audio_channels)
+    #     except FileNotFoundError:
+    #         errors["ffmpeg"] = "FFmpeg is not installed."
+    #     except subprocess.CalledProcessError:
+    #         errors["ffmpeg"] = "FFmpeg could not read the file."
 
-        if wav is None:
-            try:
-                wav, sr = ta.load(str(track))
-            except RuntimeError as err:
-                errors["torchaudio"] = err.args[0]
-            else:
-                wav = convert_audio(wav, sr, self._samplerate, self._audio_channels)
+    #     if wav is None:
+    #         try:
+    #             wav, sr = ta.load(str(track))
+    #         except RuntimeError as err:
+    #             errors["torchaudio"] = err.args[0]
+    #         else:
+    #             wav = convert_audio(wav, sr, self._samplerate, self._audio_channels)
 
-        if wav is None:
-            raise LoadAudioError(
-                "\n".join(
-                    "When trying to load using {}, got the following error: {}".format(
-                        backend, error
-                    )
-                    for backend, error in errors.items()
-                )
-            )
+    #     if wav is None:
+    #         raise LoadAudioError(
+    #             "\n".join(
+    #                 "When trying to load using {}, got the following error: {}".format(
+    #                     backend, error
+    #                 )
+    #                 for backend, error in errors.items()
+    #             )
+    #         )
+    #     return wav
+
+    def _load_audio(self, track: Dict):
+
+
+        if track is not None:
+            wav = track["waveform"].squeeze()
+            sr = track["sample_rate"]
+            
+            wav = convert_audio(wav, sr, self._samplerate, self._audio_channels)
+
         return wav
 
     def separate_tensor(
@@ -152,8 +162,8 @@ class Separator:
         wav += ref.mean()
         return (wav, dict(zip(self._model.sources, out[0])))
 
-    def separate_audio_file(self, file: Path):
-        return self.separate_tensor(self._load_audio(file), self.samplerate)
+    def separate_audio_file(self, track:Dict):
+        return self.separate_tensor(self._load_audio(track), self.samplerate)
 
     @property
     def samplerate(self):

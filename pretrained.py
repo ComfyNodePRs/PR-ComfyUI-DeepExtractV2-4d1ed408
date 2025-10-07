@@ -1,8 +1,8 @@
 from pathlib import Path
 import typing as tp
 
-from repo import AnyModelRepo, BagOnlyRepo,RemoteRepo, ModelOnlyRepo
-from states import _check_diffq
+from .repo import AnyModelRepo, BagOnlyRepo,RemoteRepo, ModelOnlyRepo
+from .states import _check_diffq
 
 ROOT_URL = "https://dl.fbaipublicfiles.com/demucs/"
 REMOTE_ROOT = Path(__file__).parent / 'remote'

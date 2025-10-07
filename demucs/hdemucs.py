@@ -16,9 +16,10 @@ from torch import nn
 from torch.nn import functional as F
 
 from states import capture_init
-
-from demucs.demucs import DConv, rescale_module
 from spec import spectro, ispectro
+
+from .demucs import DConv, rescale_module
+
 
 
 def pad1d(x: torch.Tensor, paddings: tp.Tuple[int, int], mode: str = 'constant', value: float = 0.):

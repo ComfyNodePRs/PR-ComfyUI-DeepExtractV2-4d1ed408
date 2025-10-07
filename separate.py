@@ -5,10 +5,10 @@ from pathlib import Path
 from dora.log import fatal
 import torch as th
 
-from audio import save_audio
-from helper import Separator
+from .audio import save_audio
+from .helper import Separator
 
-from repo import ModelLoadingError
+from .repo import ModelLoadingError
 
 
 def get_parser():
