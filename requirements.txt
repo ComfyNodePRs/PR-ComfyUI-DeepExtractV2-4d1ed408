@@ -1,0 +1,9 @@
+dora-search
+tqdm
+numpy
+julius>=0.2.3
+lameenc>=1.2
+openunmix
+einops
+xformers
+diffq>=0.2.1
