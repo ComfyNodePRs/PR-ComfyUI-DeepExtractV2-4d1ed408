@@ -89,40 +89,8 @@ class Separator:
         self._audio_channels = self._model.audio_channels
         self._samplerate = self._model.samplerate
 
-    # def _load_audio(self, track: Path):
-    #     errors = {}
-    #     wav = None
-
-    #     try:
-    #         wav = AudioFile(track).read(streams=0, samplerate=self._samplerate,
-    #                                     channels=self._audio_channels)
-    #     except FileNotFoundError:
-    #         errors["ffmpeg"] = "FFmpeg is not installed."
-    #     except subprocess.CalledProcessError:
-    #         errors["ffmpeg"] = "FFmpeg could not read the file."
-
-    #     if wav is None:
-    #         try:
-    #             wav, sr = ta.load(str(track))
-    #         except RuntimeError as err:
-    #             errors["torchaudio"] = err.args[0]
-    #         else:
-    #             wav = convert_audio(wav, sr, self._samplerate, self._audio_channels)
-
-    #     if wav is None:
-    #         raise LoadAudioError(
-    #             "\n".join(
-    #                 "When trying to load using {}, got the following error: {}".format(
-    #                     backend, error
-    #                 )
-    #                 for backend, error in errors.items()
-    #             )
-    #         )
-    #     return wav
 
     def _load_audio(self, track: Dict):
-
-
         if track is not None:
             wav = track["waveform"].squeeze()
             sr = track["sample_rate"]

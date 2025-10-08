@@ -1,3 +1,4 @@
+torch
 dora-search
 tqdm
 numpy

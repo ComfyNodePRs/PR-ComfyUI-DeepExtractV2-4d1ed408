@@ -138,7 +138,7 @@ def encode_mp3(wav, path, samplerate=44100, bitrate=320, quality=2, verbose=Fals
     encoder.set_bit_rate(bitrate)
     encoder.set_in_sample_rate(samplerate)
     encoder.set_channels(C)
-    encoder.set_quality(quality)  # 2-highest, 7-fastest
+    encoder.set_quality(quality)
     if not verbose:
         encoder.silence()
     wav = wav.data.cpu()

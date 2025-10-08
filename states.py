@@ -7,7 +7,7 @@ import inspect
 
 def _check_diffq():
     try:
-        import diffq  # noqa
+        import diffq
     except ImportError:
         fatal('Trying to use DiffQ, but diffq is not installed.\n'
               'On Windows run: python.exe -m pip install diffq \n'

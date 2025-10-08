@@ -2,11 +2,15 @@
 import sys
 import os
 
+venv_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "venv", "Lib", "site-packages"))
+if os.path.exists(venv_path) and venv_path not in sys.path:
+    sys.path.insert(0, venv_path)
+
 repo_dir = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, repo_dir)
 original_modules = sys.modules.copy()
 
-# Place aside existing modules if using a1111 web ui
+
 modules_used = [
     "demucs",
     "demucs.demucs",
@@ -26,7 +30,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "DeepExtractV2Node": "🎵 Deep Extract - Vocal Separator"
+    "DeepExtractV2Node": "🎵 Deep Extract V2 - Separator"
 }
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

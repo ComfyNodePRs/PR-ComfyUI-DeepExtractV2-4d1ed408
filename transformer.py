@@ -13,7 +13,6 @@ from einops import rearrange
 def create_sin_embedding(
     length: int, dim: int, shift: int = 0, device="cpu", max_period=10000
 ):
-    # We aim for TBC format
     assert dim % 2 == 0
     pos = shift + torch.arange(length, device=device).view(-1, 1, 1)
     half_dim = dim // 2
@@ -28,12 +27,6 @@ def create_sin_embedding(
     )
 
 def create_2d_sin_embedding(d_model, height, width, device="cpu", max_period=10000):
-    """
-    :param d_model: dimension of the model
-    :param height: height of the positions
-    :param width: width of the positions
-    :return: d_model*height*width position matrix
-    """
     if d_model % 4 != 0:
         raise ValueError(
             "Cannot use sin/cos positional encoding with "
@@ -67,17 +60,16 @@ def create_sin_embedding_cape(
     dim: int,
     batch_size: int,
     mean_normalize: bool,
-    augment: bool,  # True during training
-    max_global_shift: float = 0.0,  # delta max
-    max_local_shift: float = 0.0,  # epsilon max
+    augment: bool,
+    max_global_shift: float = 0.0,
+    max_local_shift: float = 0.0, 
     max_scale: float = 1.0,
     device: str = "cpu",
     max_period: float = 10000.0,
 ):
-    # We aim for TBC format
     assert dim % 2 == 0
-    pos = 1.0 * torch.arange(length).view(-1, 1, 1)  # (length, 1, 1)
-    pos = pos.repeat(1, batch_size, 1)  # (length, batch_size, 1)
+    pos = 1.0 * torch.arange(length).view(-1, 1, 1)
+    pos = pos.repeat(1, batch_size, 1)
     if mean_normalize:
         pos -= torch.nanmean(pos, dim=0, keepdim=True)
 
@@ -450,12 +442,10 @@ class CrossTransformerEncoderLayer(nn.Module):
 
         return x
 
-    # self-attention block
     def _ca_block(self, q, k, attn_mask=None):
         x = self.cross_attn(q, k, k, attn_mask=attn_mask, need_weights=False)[0]
         return self.dropout1(x)
 
-    # feed forward block
     def _ff_block(self, x):
         x = self.linear2(self.dropout(self.activation(self.linear1(x))))
         return self.dropout2(x)
@@ -699,10 +689,10 @@ class MultiheadAttention(nn.Module):
         average_attn_weights=True,
     ):
 
-        if not self.batch_first:  # N, B, C
-            query = query.permute(1, 0, 2)  # B, N_q, C
-            key = key.permute(1, 0, 2)  # B, N_k, C
-            value = value.permute(1, 0, 2)  # B, N_k, C
+        if not self.batch_first:
+            query = query.permute(1, 0, 2)
+            key = key.permute(1, 0, 2)
+            value = value.permute(1, 0, 2)
         B, N_q, C = query.shape
         B, N_k, C = key.shape
 
