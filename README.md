@@ -284,17 +284,3 @@ This setup ensures you can hear or use every component of your song individually
 **GitHub:** [https://github.com/abdozmantar](https://github.com/abdozmantar)  
 
 > Developed by Abdullah OZMANTAR
-
-
-
-```text
-╔══════════════════════════════════════════════════════════════════════╗
-║                                                                      ║
-║          🎵 DeepExtractV2 Node 🎵                                   ║
-║                                                                      ║
-║          Developed by Abdullah OZMANTAR                              ║
-║          GitHub: [abdozmantar](https://github.com/abdozmantar)       ║
-║                                                                      ║
-╚══════════════════════════════════════════════════════════════════════╝
-
-```
