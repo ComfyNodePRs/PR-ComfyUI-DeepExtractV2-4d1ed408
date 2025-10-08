@@ -12,7 +12,7 @@ import typing as tp
 from threading import Lock
 
 from .demucs.htdemucs import HTDemucs
-from .utils import center_trim, DummyPoolExecutor
+from .demucs.utils import center_trim, DummyPoolExecutor
 
 Model = tp.Union[HTDemucs]
 
