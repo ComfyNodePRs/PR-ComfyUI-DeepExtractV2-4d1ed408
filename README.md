@@ -6,6 +6,10 @@
   ![Last commit](https://img.shields.io/github/last-commit/abdozmantar/ComfyUI-DeepExtractV2/main?cacheSeconds=0)
   ![License](https://img.shields.io/github/license/abdozmantar/ComfyUI-DeepExtractV2)
 
+<a href="https://www.buymeacoffee.com/abdullahozmantar"><img src="https://img.buymeacoffee.com/button-api/?text=Support DeepExtract&emoji=🚀&slug=abdullahozmantar&button_colour=FFDD00&font_colour=000000&font_family=Poppins&outline_colour=000000&coffee_colour=ffffff" /></a>
+
+<img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/assets/Logo.png?raw=true?raw=true" style="border-radius: 24px;" alt="logo" width="116px"/>
+
 # DeepExtractV2 Node for ComfyUI
 </div>
 
