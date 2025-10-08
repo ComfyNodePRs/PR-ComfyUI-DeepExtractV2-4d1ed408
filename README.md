@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/Logo.png?raw=true?raw=true" alt="logo" width="180px"/>
+  <img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/assets/Logo.png?raw=true?raw=true" alt="logo" width="180px"/>
 
   [![Commit activity](https://img.shields.io/github/commit-activity/t/abdozmantar/ComfyUI-DeepExtractV2/main?cacheSeconds=0)](https://github.com/abdozmantar/ComfyUI-DeepExtractV2/commits/main)
   ![Last commit](https://img.shields.io/github/last-commit/abdozmantar/ComfyUI-DeepExtractV2/main?cacheSeconds=0)
@@ -83,8 +83,8 @@ Add Node > DeepExtractV2 > DeepExtractV2 - Separator
 
 Click to add it to your graph and start separating audio tracks instantly.
 
-<img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/help/NodePath.png?raw=true" alt="webui-demo" width="100%"/>
+<img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/assets/NodePath.png?raw=true" alt="webui-demo" width="100%"/>
 
 ## Node Preview
 
-<img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/help/NodeInterface.png?raw=true" alt="webui-demo" width="100%"/>
+<img src="https://github.com/abdozmantar/ComfyUI-DeepExtractV2/blob/main/assets/NodeInterface.png?raw=true" alt="webui-demo" width="100%"/>
