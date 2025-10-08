@@ -183,7 +183,10 @@ class DeepExtractV2Node:
 
         for source in self.OUTPUT_SOURCES:
             if source not in outputs:
-                outputs[source] = []
+                outputs[source] = {
+                    "waveform": th.zeros(2, 1).unsqueeze(0),
+                    "sample_rate": 44100
+                }
 
         ordered_outputs = [outputs[source] for source in self.OUTPUT_SOURCES]
         
