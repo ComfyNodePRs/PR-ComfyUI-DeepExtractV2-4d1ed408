@@ -1,3 +1,12 @@
+"""
+╔════════════════════════════════════════╗
+║                                        ║
+║   Developed by Abdullah OZMANTAR       ║
+║   GitHub : github.com/abdozmantar      ║
+║                                        ║
+╚════════════════════════════════════════╝
+"""
+
 import sys
 
 from dora.log import fatal
@@ -11,6 +20,18 @@ from .audio import save_audio
 from .helper import Separator
 from .pretrained import SOURCES
 from .repo import ModelLoadingError
+
+class MultiInput(str):
+    def __new__(cls, string, allowed_types="*"):
+        res = super().__new__(cls, string)
+        res.allowed_types=allowed_types
+        return res
+    def __ne__(self, other):
+        if self.allowed_types == "*" or other == "*":
+            return False
+        return other not in self.allowed_types
+    
+audioOrNone = MultiInput("AUDIO", ["AUDIO", "*"])
 
 class DeepExtractV2Node:
     @classmethod
@@ -35,12 +56,17 @@ class DeepExtractV2Node:
                 "filename": ("STRING", {"default": "{track}/{stem}.{ext}", "tooltip": "Set the name of output file. Use '{track}', '{stem}', '{ext}' to use variables of track name without extension, track extension,stem name and default output file extension. Default is {track}/{stem}.{ext}"}),
             }
         }
+    
+    OUTPUT_SOURCES = tuple(list(SOURCES) + ["derived_stem"])
 
-    RETURN_TYPES = tuple(["AUDIO"] * len(SOURCES))
-    RETURN_NAMES = tuple(SOURCES)
+    RETURN_TYPES = tuple([audioOrNone] * len(OUTPUT_SOURCES))
+    RETURN_NAMES = tuple(OUTPUT_SOURCES)
+
     FUNCTION = "separate"
-    CATEGORY = "Audio/Separation"
+    CATEGORY = "DeepExtractV2"
 
+   
+    
     def separate(self,
                  track, 
                  out, 
@@ -116,44 +142,52 @@ class DeepExtractV2Node:
 
         outputs = {}
 
-        if stem == "":
+        if not stem or stem.strip() == "":
             for name, source in res.items():
-                stem = out / filename.format(
+                output_path = out / filename.format(
                     track=track["name"].rsplit(".", 1)[0],
                     stem=name,
                     ext=ext,
                 )
-                stem.parent.mkdir(parents=True, exist_ok=True)
-                outputs[name] = save_audio(source, str(stem), **kwargs)
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                outputs[name] = save_audio(source, str(output_path), **kwargs)
+
         else:
-            stem = out / filename.format(
+            selected_stem = stem  
+            minus_stem_path = out / filename.format(
                 track=track["name"].rsplit(".", 1)[0],
-                stem="minus_" + stem,
+                stem=f"minus_{selected_stem}",
                 ext=ext,
             )
             if other_method == "minus":
-                stem.parent.mkdir(parents=True, exist_ok=True)
-                outputs[name] = save_audio(origin - res[stem], str(stem), **kwargs)
-            stem = out / filename.format(
+                minus_stem_path.parent.mkdir(parents=True, exist_ok=True)
+                outputs["derived_stem"] = save_audio(origin - res[selected_stem], str(minus_stem_path), **kwargs)
+            stem_path = out / filename.format(
                 track=track["name"].rsplit(".", 1)[0],
-                stem=stem,
+                stem=selected_stem,
                 ext=ext,
             )
-            stem.parent.mkdir(parents=True, exist_ok=True)
-            outputs[name] = save_audio(res.pop(stem), str(stem), **kwargs)
-            
+            stem_path.parent.mkdir(parents=True, exist_ok=True)
+            outputs[selected_stem] = save_audio(res.pop(selected_stem), str(stem_path), **kwargs)
             if other_method == "add":
                 other_stem = th.zeros_like(next(iter(res.values())))
-                for i in res.values():
-                    other_stem += i
-                stem = out / filename.format(
+                for src in res.values():
+                    other_stem += src
+                no_stem_path = out / filename.format(
                     track=track["name"].rsplit(".", 1)[0],
-                    stem="no_" + stem,
+                    stem=f"no_{selected_stem}",
                     ext=ext,
                 )
-                stem.parent.mkdir(parents=True, exist_ok=True)
-                outputs[name] = save_audio(other_stem, str(stem), **kwargs)
+                no_stem_path.parent.mkdir(parents=True, exist_ok=True)
+                outputs["derived_stem"] = save_audio(other_stem, str(no_stem_path), **kwargs)
 
-        drums, bass, others, vocals = outputs.values()
+        for source in self.OUTPUT_SOURCES:
+            if source not in outputs:
+                outputs[source] = []
 
-        return (drums, bass, others, vocals)
+        ordered_outputs = [outputs[source] for source in self.OUTPUT_SOURCES]
+        
+        print(outputs)
+        drums, bass, others, vocals, derived_stem = ordered_outputs
+
+        return (drums, bass, others, vocals, derived_stem)

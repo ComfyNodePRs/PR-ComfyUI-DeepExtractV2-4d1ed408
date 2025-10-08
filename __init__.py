@@ -1,3 +1,11 @@
+"""
+╔════════════════════════════════════════╗
+║                                        ║
+║   Developed by Abdullah OZMANTAR       ║
+║   GitHub : github.com/abdozmantar      ║
+║                                        ║
+╚════════════════════════════════════════╝
+"""
 
 import sys
 import os

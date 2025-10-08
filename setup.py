@@ -1,3 +1,12 @@
+"""
+╔════════════════════════════════════════╗
+║                                        ║
+║   Developed by Abdullah OZMANTAR       ║
+║   GitHub : github.com/abdozmantar      ║
+║                                        ║
+╚════════════════════════════════════════╝
+"""
+
 import os
 import subprocess
 import venv
