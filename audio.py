@@ -12,7 +12,7 @@ import typing as tp
 import lameenc
 import julius
 
-from .demucs.utils import temp_filenames
+from .utils import temp_filenames
 
 def _read_info(path):
     stdout_data = sp.check_output([

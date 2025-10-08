@@ -7,7 +7,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from states import capture_init
-from demucs.utils import center_trim, unfold
+from utils import center_trim, unfold
 from transformer import LayerScale
 
 
