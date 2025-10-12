@@ -107,7 +107,7 @@ class DeepExtractV2Node:
         except ModelLoadingError as error:
             fatal(error.args[0])
 
-        if stem is not "" and stem not in separator.model.sources:
+        if stem != "" and stem not in separator.model.sources:
             fatal(
                 'error: stem "{stem}" is not in selected model. '
                 "STEM must be one of {sources}.".format(
